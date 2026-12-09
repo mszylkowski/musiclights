@@ -1,48 +1,55 @@
 # MusicLights
 
-MusicLights is an open source music visualization library written in Typescript for web browsers.
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/HTML5_Canvas-Zero_Deps-FBBC04?style=for-the-badge" alt="HTML5 Canvas Zero Dependencies">
+  <a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License"></a>
+</p>
 
-This library will contain many music visualizers that use HTML canvases to draw graphics. I don't plan to use any 3P graphics library to keep it as lightweight as possible. The library is modular and tree-shakeable, allowing devs to bundle only the visualizers they want into their web apps.
+**MusicLights** is a lightweight, zero-dependency, tree-shakeable **music visualization library** written in **TypeScript** for web browsers using the Web Audio API and HTML5 Canvas.
+
+Each visualizer is modular so you only bundle the effects you use, keeping your web app fast and lean.
 
 ## Visualizers
 
-Check the individual types within the files to understand the options available for each. I'll be adding more visualizers to come, but contributions are welcome.
+### `CellBars`
+Symmetric frequency bars rendered with square cells whose hue shifts smoothly outward.
 
-### CellBars
+![CellBars Music Visualizer](./imgs/cellbars.png)
 
-Adds symmetric bars filled with square cells. The hue of the color changes outwards.
+## Usage
 
-![](./imgs/cellbars.png)
+Import the root `MusicLights` factory along with any visualizers you want, attach your `<audio>` (or `<video>`) and `<canvas>` elements, and chain `.addVisualizer(...)`:
 
-## API
+```ts
+import { MusicLights } from './lib/MusicLights';
+import { CellBars } from './lib/visualizers/CellBars';
 
-The library is meant to be imported via modules, so make sure to import the root `MusicLights` function and any visualizers you want. Then, initialize `MusicLights` passing the audio element and canvas element used, and then add visualizers with the `addVisualizer` function. 
-
-```
 MusicLights(audioEl, canvasEl, options)
-    .addVisualizer(CellBars(options));
+  .addVisualizer(CellBars(options));
 ```
 
-> Note: The API is bound to change at any time, including the names and options available. Use at your own will.
+Check each visualizer's TypeScript definitions under `lib/visualizers/` for available configuration options.
 
-## Styling
+> **Note:** The API is still evolving and subject to breaking changes.
 
-Styling the canvas element should allow anyone to improve upon the graphics without requiring any updates to this library. These are the modifications that should be done in CSS and not within this library:
+## Local Development
 
-- Static background colors and gradients: It's easy to apply `background-color: black;` to the canvas via CSS.
+```bash
+pnpm install
+pnpm dev
+```
 
-- Positioning: It's likely that the canvas needs to be fullscreen, so `position: absolute; inset: 0;` can help achieve that.
+Build for production with `pnpm build` (runs `tsc && vite build`).
 
-- Background videos: Passing a video as the source element allows devs to connect a video file to the visualizer, and it should work in the same way.
+## Styling Tips
+
+Keep layout and background styling in CSS rather than inside the canvas library:
+
+- **Background colors & gradients:** Apply `background-color` or CSS gradients directly to the `<canvas>` element.
+- **Fullscreen layout:** Use `position: absolute; inset: 0;` on the canvas container.
+- **Background video:** Pass a `<video>` element as the media source to sync visuals directly with video audio.
 
 ## Contributing
 
-This repo accepts new contributions.
-
-To begin, fork the repo and install the dev dependencies (the example will use `pnpm` but other package managers can be used):
-
-```
-pnpm i
-pnpm dev
-```
-The second command will print out the localhost address for testing, which contains the HTML file with an audio element and a visualizer ready to play.
+Contributions and new canvas visualizers are welcome via pull requests!
